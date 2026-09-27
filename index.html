@@ -28,10 +28,30 @@ body{background:#080b12 !important;color:var(--text);font-family:'Plus Jakarta S
 body::before{content:'';position:fixed;inset:0;z-index:0;pointer-events:none;background:radial-gradient(ellipse 60% 40% at 80% 10%,rgba(0,245,176,0.10) 0%,transparent 60%),radial-gradient(ellipse 50% 40% at 10% 80%,rgba(180,120,255,0.08) 0%,transparent 55%);}
 body>*{position:relative;z-index:1;}
 
-.header{text-align:center;padding:10px 0 18px;}
-.header-badge{display:inline-flex;align-items:center;gap:6px;background:rgba(0,245,176,0.1);border:1px solid rgba(0,245,176,0.2);border-radius:99px;padding:4px 12px;font-size:0.68rem;letter-spacing:2px;text-transform:uppercase;color:var(--green);margin-bottom:10px;}
-.header-title{font-family:'Montserrat',sans-serif;font-size:2rem;font-weight:900;background:linear-gradient(135deg,#fff 30%,var(--green));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;}
-.header-sub{font-size:0.72rem;color:var(--sub);letter-spacing:1.5px;text-transform:uppercase;margin-top:4px;}
+.header{text-align:center;padding:18px 0 22px;}
+.header-badge{
+  display:inline-flex;align-items:center;gap:6px;
+  background:linear-gradient(135deg,rgba(0,245,176,0.14),rgba(0,245,176,0.05));
+  border:1px solid rgba(0,245,176,0.28);
+  border-radius:99px;padding:5px 16px;
+  font-size:0.6rem;letter-spacing:2.5px;text-transform:uppercase;
+  color:var(--green);margin-bottom:12px;
+  box-shadow:0 0 20px rgba(0,245,176,0.1),inset 0 1px 0 rgba(255,255,255,0.05);
+}
+.header-title{
+  font-family:'Montserrat',sans-serif;
+  font-size:2.5rem;font-weight:900;letter-spacing:-1.5px;line-height:1.05;
+  background:linear-gradient(135deg,#ffffff 0%,#a0ffe0 45%,var(--green) 100%);
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;
+}
+.header-title-line{
+  display:block;width:50px;height:2px;margin:8px auto 0;
+  background:linear-gradient(90deg,transparent,var(--green),transparent);
+  border-radius:99px;opacity:0.6;
+  animation:glowLine 3s ease-in-out infinite;
+}
+@keyframes glowLine{0%,100%{opacity:0.3;width:40px}50%{opacity:0.8;width:70px}}
+.header-sub{font-size:0.56rem;color:rgba(116,192,252,0.4);letter-spacing:3.5px;text-transform:uppercase;margin-top:10px;font-weight:600;}
 
 .tabs{display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px;margin-bottom:20px;background:var(--glass);border:1px solid var(--border);border-radius:20px;padding:4px;}
 .tab-btn{padding:10px 6px;border-radius:14px;border:none;background:transparent;color:var(--sub);font-family:'Plus Jakarta Sans',sans-serif;font-size:0.8rem;font-weight:600;cursor:pointer;transition:all 0.25s;-webkit-appearance:none;}
@@ -249,6 +269,7 @@ input,select,textarea{color-scheme:dark;background:rgba(255,255,255,0.04);color:
 <div class="header">
   <div class="header-badge">🚗 App do Motorista</div>
   <div class="header-title">Controle do Thiago</div>
+  <span class="header-title-line"></span>
   <div class="header-sub">Relatório Semanal</div>
 </div>
 
