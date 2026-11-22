@@ -421,6 +421,10 @@ input,select,textarea{color-scheme:dark;background:rgba(255,255,255,0.04);color:
       <div class="f-block"><label class="f-label">📅 Data</label><input class="inp" type="date" id="fData"></div>
       <div class="f-block"><label class="f-label">💰 Bruto (R$)</label><input class="inp" type="number" id="fBruto" placeholder="0,00" step="0.01" min="0"></div>
     </div>
+    <div class="inp-grid">
+      <div class="f-block"><label class="f-label">📍 KM rodado no dia (opcional)</label><input class="inp" type="number" id="fKm" placeholder="0" step="1" min="0" inputmode="numeric"></div>
+      <div></div>
+    </div>
     <button class="btn-p" id="btnFat" onclick="registrarFaturamento()">Registrar Faturamento</button>
   </div>
 
@@ -471,7 +475,7 @@ input,select,textarea{color-scheme:dark;background:rgba(255,255,255,0.04);color:
   <!-- TABELAS -->
   <div class="sec">💰 Faturamentos lançados</div>
   <div class="tbl-wrap">
-    <div class="tbl-head"><span>Data</span><span>Bruto</span><span></span><span></span><span style="text-align:right">Ações</span></div>
+    <div class="tbl-head"><span>Data</span><span>Bruto</span><span>KM</span><span></span><span style="text-align:right">Ações</span></div>
     <div id="tblFat"><div class="empty">Nenhum faturamento ainda. ☝️</div></div>
   </div>
 
@@ -597,7 +601,7 @@ function carregar(){
     console.log('[Controle] chaves localStorage:', allKeys.join(', '));
 
     // Normaliza faturamentos
-    faturamentos = rawFat.map(function(d){ return {data:d.data||'', bruto:d.bruto||0}; });
+    faturamentos = rawFat.map(function(d){ var o={data:d.data||'', bruto:d.bruto||0}; if(d.km>0) o.km=d.km; return o; });
 
     // Normaliza abastecimentos — garante campo datas[] e todos os campos numéricos
     abastecimentos = rawAb.map(function(ab){
@@ -859,6 +863,8 @@ function registrarFaturamento(){
   var bruto=parseFloat(document.getElementById('fBruto').value);
   if(!data||isNaN(bruto)||bruto<=0){alert('Preencha Data e Bruto!');return;}
   var entrada={data:data,bruto:bruto};
+  var kmDia=parseFloat(document.getElementById('fKm').value);
+  if(!isNaN(kmDia)&&kmDia>0) entrada.km=kmDia;
   if(editFatIdx>=0){
     faturamentos[editFatIdx]=entrada; editFatIdx=-1;
     document.getElementById('formTitFat').textContent='💰 Lançar Faturamento (Uber/App)';
@@ -868,12 +874,14 @@ function registrarFaturamento(){
   faturamentos.sort(function(a,b){return a.data.localeCompare(b.data);});
   document.getElementById('fData').value=hoje();
   document.getElementById('fBruto').value='';
+  document.getElementById('fKm').value='';
   salvar(); renderSemana();
 }
 function editarFaturamento(i){
   var f=faturamentos[i]; editFatIdx=i;
   document.getElementById('fData').value=f.data;
   document.getElementById('fBruto').value=f.bruto;
+  document.getElementById('fKm').value=f.km>0?f.km:'';
   document.getElementById('formTitFat').textContent='✏️ Editando Faturamento';
   document.getElementById('btnFat').textContent='Salvar Edição';
   document.getElementById('btnFat').classList.add('edit');
@@ -1352,7 +1360,7 @@ function renderSemana(){
       hF+='<div class="tbl-row">';
       hF+='<span class="td">'+fmtD(f.data)+'<br><span style="font-size:0.68rem;color:var(--green);font-weight:600">'+wdF+'</span></span>';
       hF+='<span class="tl">R$ '+fmt(f.bruto)+'</span>';
-      hF+='<span class="td"></span><span class="td"></span>';
+      hF+='<span class="tk">'+(f.km>0?Math.round(f.km).toLocaleString('pt-BR')+' km':'')+'</span><span class="td"></span>';
       hF+='<span class="ta"><button class="btn-te" onclick="editarFaturamento('+n+')">✏️</button><button class="btn-td" onclick="excluirFaturamento('+n+')">🗑️</button></span>';
       hF+='</div>';
     }
@@ -1477,7 +1485,7 @@ function renderHistorico(){
     var pctC=s.tB>0?Math.round(s.tC/s.tB*100):0;
     var pctCor=pctC<=25?'var(--green)':'var(--red)';
     var dH=(s.faturamentos||[]).map(function(f){
-      return '<div class="hd-row"><span>'+fmtD(f.data)+'</span><span class="hd-liq">R$ '+fmt(f.bruto)+'</span></div>';
+      return '<div class="hd-row"><span>'+fmtD(f.data)+'</span>'+(f.km>0?'<span style="color:var(--warn);font-family:\'DM Mono\',monospace;font-size:0.72rem">'+Math.round(f.km).toLocaleString('pt-BR')+' km</span>':'')+'<span class="hd-liq">R$ '+fmt(f.bruto)+'</span></div>';
     }).join('');
     var abH='';
     if((s.abastecimentos||[]).length){
