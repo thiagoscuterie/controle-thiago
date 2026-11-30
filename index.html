@@ -262,6 +262,13 @@ input,select,textarea{color-scheme:dark;background:rgba(255,255,255,0.04);color:
 .modal-btns{display:grid;grid-template-columns:1fr 1fr;gap:12px;}
 .modal-cancel{padding:14px;border-radius:14px;border:1px solid var(--border2);background:transparent;color:var(--sub);font-family:'Montserrat',sans-serif;font-size:0.9rem;font-weight:700;cursor:pointer;-webkit-appearance:none;}
 .modal-confirm{padding:14px;border-radius:14px;border:none;background:linear-gradient(135deg,rgba(177,151,252,0.3),rgba(177,151,252,0.2));color:var(--purple);font-family:'Montserrat',sans-serif;font-size:0.9rem;font-weight:700;cursor:pointer;-webkit-appearance:none;}
+/* lista de faturamentos: data | bruto | km | R$/km | acoes */
+.tbl-fat{grid-template-columns:32px 86px 52px minmax(0,1fr) 65px;}
+.tbl-fat .tl{white-space:nowrap;}
+.tbl-fat .rskm{white-space:nowrap;}
+@media (max-width:380px){
+  .tbl-fat{grid-template-columns:30px 78px 50px minmax(0,1fr) 65px;}
+}
 </style>
 </head>
 <body>
@@ -475,7 +482,7 @@ input,select,textarea{color-scheme:dark;background:rgba(255,255,255,0.04);color:
   <!-- TABELAS -->
   <div class="sec">💰 Faturamentos lançados</div>
   <div class="tbl-wrap">
-    <div class="tbl-head"><span>Data</span><span>Bruto</span><span>KM</span><span></span><span style="text-align:right">Ações</span></div>
+    <div class="tbl-head tbl-fat"><span>Data</span><span>Bruto</span><span>KM</span><span class="rskm">R$/KM</span><span style="text-align:right">Ações</span></div>
     <div id="tblFat"><div class="empty">Nenhum faturamento ainda. ☝️</div></div>
   </div>
 
@@ -1357,10 +1364,11 @@ function renderSemana(){
     for(var n=0;n<faturamentos.length;n++){
       var f=faturamentos[n];
       var wdF=WEEKDAYS[new Date(f.data+'T12:00:00').getDay()===0?6:new Date(f.data+'T12:00:00').getDay()-1];
-      hF+='<div class="tbl-row">';
+      hF+='<div class="tbl-row tbl-fat">';
       hF+='<span class="td">'+fmtD(f.data)+'<br><span style="font-size:0.68rem;color:var(--green);font-weight:600">'+wdF+'</span></span>';
       hF+='<span class="tl">R$ '+fmt(f.bruto)+'</span>';
-      hF+='<span class="tk">'+(f.km>0?Math.round(f.km).toLocaleString('pt-BR')+' km':'')+'</span><span class="td"></span>';
+      hF+='<span class="tk">'+(f.km>0?Math.round(f.km).toLocaleString('pt-BR')+' km':'')+'</span>';
+      hF+='<span class="rskm" style="font-family:\'DM Mono\',monospace;font-size:0.68rem;font-weight:600;color:var(--blue)">'+(f.km>0?'R$ '+fmt(f.bruto/f.km)+'/km':'')+'</span>';
       hF+='<span class="ta"><button class="btn-te" onclick="editarFaturamento('+n+')">✏️</button><button class="btn-td" onclick="excluirFaturamento('+n+')">🗑️</button></span>';
       hF+='</div>';
     }
