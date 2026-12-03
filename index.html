@@ -53,9 +53,32 @@ body>*{position:relative;z-index:1;}
 @keyframes glowLine{0%,100%{opacity:0.3;width:40px}50%{opacity:0.8;width:70px}}
 .header-sub{font-size:0.56rem;color:rgba(116,192,252,0.4);letter-spacing:3.5px;text-transform:uppercase;margin-top:10px;font-weight:600;}
 
-.tabs{display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px;margin-bottom:20px;background:var(--glass);border:1px solid var(--border);border-radius:20px;padding:4px;}
-.tab-btn{padding:10px 6px;border-radius:14px;border:none;background:transparent;color:var(--sub);font-family:'Plus Jakarta Sans',sans-serif;font-size:0.8rem;font-weight:600;cursor:pointer;transition:all 0.25s;-webkit-appearance:none;}
-.tab-btn.active{background:linear-gradient(135deg,rgba(0,245,176,0.2),rgba(0,201,138,0.15));color:var(--green);border:1px solid rgba(0,245,176,0.25);}
+.tabs{position:relative;display:grid;grid-template-columns:repeat(3,1fr);margin-bottom:20px;padding:5px;
+  background:linear-gradient(180deg,rgba(255,255,255,0.07),rgba(255,255,255,0.025));
+  border:1px solid rgba(255,255,255,0.11);border-radius:22px;
+  box-shadow:0 10px 28px rgba(0,0,0,0.38),inset 0 1px 0 rgba(255,255,255,0.07);}
+.tab-pill{position:absolute;top:5px;bottom:5px;left:5px;width:calc((100% - 10px) / 3);border-radius:17px;
+  transition:transform .38s cubic-bezier(.4,0,.2,1),background .38s,border-color .38s,box-shadow .38s;pointer-events:none;}
+.tabs[data-a="0"] .tab-pill{transform:translateX(0);
+  background:linear-gradient(135deg,rgba(0,245,176,0.26),rgba(0,245,176,0.08));
+  border:1px solid rgba(0,245,176,0.5);box-shadow:0 0 22px rgba(0,245,176,0.22),inset 0 1px 0 rgba(255,255,255,0.1);}
+.tabs[data-a="1"] .tab-pill{transform:translateX(100%);
+  background:linear-gradient(135deg,rgba(177,151,252,0.28),rgba(177,151,252,0.08));
+  border:1px solid rgba(177,151,252,0.5);box-shadow:0 0 22px rgba(177,151,252,0.22),inset 0 1px 0 rgba(255,255,255,0.1);}
+.tabs[data-a="2"] .tab-pill{transform:translateX(200%);
+  background:linear-gradient(135deg,rgba(116,192,252,0.28),rgba(116,192,252,0.08));
+  border:1px solid rgba(116,192,252,0.5);box-shadow:0 0 22px rgba(116,192,252,0.22),inset 0 1px 0 rgba(255,255,255,0.1);}
+.tab-btn{position:relative;z-index:1;display:flex;align-items:center;justify-content:center;gap:7px;
+  padding:13px 4px;border:none;background:transparent;border-radius:17px;cursor:pointer;
+  font-family:'Plus Jakarta Sans',sans-serif;font-size:0.82rem;font-weight:700;letter-spacing:0.2px;
+  color:rgba(240,244,255,0.58);transition:color .3s,transform .15s;-webkit-appearance:none;}
+.tab-btn:active{transform:scale(0.96);}
+.tab-btn svg{width:19px;height:19px;flex-shrink:0;opacity:0.8;transition:opacity .3s,transform .3s,filter .3s;}
+.tab-btn.active{color:var(--c);}
+.tab-btn.active svg{opacity:1;transform:scale(1.08);filter:drop-shadow(0 0 5px var(--c));}
+.tab-btn[data-i="0"]{--c:#00f5b0;} .tab-btn[data-i="1"]{--c:#b197fc;} .tab-btn[data-i="2"]{--c:#74c0fc;}
+@keyframes abaEntra{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+#pSemana,#pHistorico,#pConsulta{animation:abaEntra .4s ease;}
 
 .gc{background:var(--glass);border:1px solid var(--border);border-radius:20px;padding:16px;margin-bottom:12px;}
 .gc.ag{border-color:rgba(0,245,176,0.2);background:linear-gradient(135deg,rgba(0,245,176,0.06),var(--glass));box-shadow:0 2px 16px rgba(0,245,176,0.06);}
@@ -280,10 +303,20 @@ input,select,textarea{color-scheme:dark;background:rgba(255,255,255,0.04);color:
   <div class="header-sub">Relatório Semanal</div>
 </div>
 
-<div class="tabs">
-  <button class="tab-btn active" id="tabBtn0" onclick="showTab(0)">📋 Semana</button>
-  <button class="tab-btn" id="tabBtn1" onclick="showTab(1)">📚 Histórico</button>
-  <button class="tab-btn" id="tabBtn2" onclick="showTab(2)">🔍 Consulta</button>
+<div class="tabs" id="tabs" data-a="0">
+  <div class="tab-pill"></div>
+  <button class="tab-btn active" id="tabBtn0" data-i="0" onclick="showTab(0)">
+    <svg viewBox="0 0 24 24" fill="none" stroke="#00f5b0" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="5" width="17" height="15.5" rx="3"/><path d="M3.5 10h17"/><path d="M8 3v4M16 3v4"/><path d="M9 15.2l2.1 2.1 4-4"/></svg>
+    Semana
+  </button>
+  <button class="tab-btn" id="tabBtn1" data-i="1" onclick="showTab(1)">
+    <svg viewBox="0 0 24 24" fill="none" stroke="#b197fc" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 12a8.5 8.5 0 1 0 2.6-6.1"/><path d="M3.5 4.5v4.2h4.2"/><path d="M12 7.5V12l3 1.8"/></svg>
+    Histórico
+  </button>
+  <button class="tab-btn" id="tabBtn2" data-i="2" onclick="showTab(2)">
+    <svg viewBox="0 0 24 24" fill="none" stroke="#74c0fc" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.4 15.4L20.5 20.5"/><path d="M8 10.5h5"/></svg>
+    Consulta
+  </button>
 </div>
 
 <!-- ===== SEMANA ===== -->
@@ -802,6 +835,7 @@ function showTab(i){
     document.getElementById(id).style.display=j===i?'block':'none';
   });
   for(var j=0;j<3;j++) document.getElementById('tabBtn'+j).classList.toggle('active',j===i);
+  document.getElementById('tabs').setAttribute('data-a',i);
   if(i===1) renderHistorico();
   if(i===2) initConsulta();
 }
